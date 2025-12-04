@@ -1,0 +1,140 @@
+# Quick Start
+
+Let's create your first documentation page in under 5 minutes.
+
+## Step 1: Create a New Page
+
+Create a new MDX file in `src/content/docs/`:
+
+```bash
+touch src/content/docs/my-first-page.mdx
+```
+
+## Step 2: Add Content
+
+Add some content to your new file:
+
+```mdx
+# My First Page
+
+This is my first documentation page!
+
+## Section 1
+
+Some content here...
+
+<Callout type="note">This is a helpful note for readers.</Callout>
+```
+
+## Step 3: Add to Navigation
+
+Update `src/lib/navigation.js`:
+
+```javascript
+{
+  title: "Getting Started",
+  items: [
+    // ... existing items
+    {
+      title: "My First Page",
+      href: "/my-first-page",
+      description: "My first documentation page"
+    },
+  ],
+}
+```
+
+## Step 4: Add Route
+
+Update `App.jsx`:
+
+```javascript
+import MyFirstPage from "./content/docs/my-first-page.mdx";
+
+// In your Routes:
+<Route path="/my-first-page" element={<MyFirstPage />} />;
+```
+
+<Callout type="success" title="That's It!">
+  Your page is now live and accessible through the sidebar navigation.
+</Callout>
+
+## Using Components
+
+You can use any shadcn/ui component in your MDX:
+
+<Tabs defaultValue="button">
+  <TabsList>
+    <TabsTrigger value="button">Button</TabsTrigger>
+    <TabsTrigger value="card">Card</TabsTrigger>
+    <TabsTrigger value="badge">Badge</TabsTrigger>
+  </TabsList>
+  <TabsContent value="button">
+    <div className="flex gap-2">
+      <Button>Default</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="outline">Outline</Button>
+    </div>
+  </TabsContent>
+  <TabsContent value="card">
+    <Card>
+      <CardHeader>
+        <CardTitle>Card Title</CardTitle>
+        <CardDescription>Card description goes here</CardDescription>
+      </CardHeader>
+      <CardContent>Card content area</CardContent>
+    </Card>
+  </TabsContent>
+  <TabsContent value="badge">
+    <div className="flex gap-2">
+      <Badge>Default</Badge>
+      <Badge variant="secondary">Secondary</Badge>
+      <Badge variant="outline">Outline</Badge>
+    </div>
+  </TabsContent>
+</Tabs>
+
+## Callout Types
+
+Use different callout types for different messages:
+
+<Callout type="note" title="Note">
+  This is an informational note.
+</Callout>
+
+<Callout type="warning" title="Warning">
+  This is a warning message.
+</Callout>
+
+<Callout type="danger" title="Danger">
+  This is a danger/error message.
+</Callout>
+
+<Callout type="success" title="Success">
+  This is a success message.
+</Callout>
+
+## Code Blocks
+
+Syntax highlighting works automatically:
+
+```javascript
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+
+console.log(greet("World"));
+```
+
+```python
+def greet(name):
+    return f"Hello, {name}!"
+
+print(greet("World"))
+```
+
+## What's Next?
+
+- Explore [Components](/components) to see all available options
+- Learn about [Configuration](/concepts/configuration)
+- Check out [Examples](/examples/basic) for inspiration

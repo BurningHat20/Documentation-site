@@ -1,0 +1,89 @@
+# Installation
+
+Get started with our documentation site in just a few minutes.
+
+<Callout type="warning" title="Prerequisites">
+  Make sure you have Node.js 16+ and npm or yarn installed on your system.
+</Callout>
+
+## Quick Install
+
+<Tabs defaultValue="npm">
+  <TabsList>
+    <TabsTrigger value="npm">npm</TabsTrigger>
+    <TabsTrigger value="yarn">yarn</TabsTrigger>
+    <TabsTrigger value="pnpm">pnpm</TabsTrigger>
+  </TabsList>
+  <TabsContent value="npm">
+    ```bash npm create vite@latest my-docs -- --template react cd my-docs npm
+    install ```
+  </TabsContent>
+  <TabsContent value="yarn">
+    ```bash yarn create vite my-docs --template react cd my-docs yarn install
+    ```
+  </TabsContent>
+  <TabsContent value="pnpm">
+    ```bash pnpm create vite my-docs --template react cd my-docs pnpm install
+    ```
+  </TabsContent>
+</Tabs>
+
+## Install Dependencies
+
+Install the required packages:
+
+```bash
+npm install @mdx-js/rollup @mdx-js/react remark-gfm rehype-highlight rehype-slug rehype-autolink-headings react-router-dom cmdk framer-motion
+```
+
+## Configure Tailwind CSS
+
+Already configured! Your `tailwind.config.js` is set up with all the necessary settings.
+
+## Project Structure
+
+After installation, your project structure will look like this:
+
+```
+my-docs/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── ui/
+│   │   ├── Header.jsx
+│   │   ├── Sidebar.jsx
+│   │   └── ...
+│   ├── content/
+│   │   └── docs/
+│   │       ├── introduction.mdx
+│   │       └── installation.mdx
+│   ├── lib/
+│   │   ├── utils.js
+│   │   └── navigation.js
+│   ├── App.jsx
+│   └── main.jsx
+├── package.json
+└── vite.config.js
+```
+
+## Development Server
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Your site will be available at `http://localhost:5173`
+
+<Callout type="success" title="Installation Complete">
+  You're ready to start building! Continue to the Quick Start guide.
+</Callout>
+
+## Next Steps
+
+Now that you have everything installed:
+
+1. [Quick Start Guide](/quick-start) - Build your first page
+2. [Configuration](/concepts/configuration) - Customize your setup
+3. [Components](/components) - Learn about available components
